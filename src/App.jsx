@@ -1,3 +1,5 @@
+import Login from './components/Login';
+
 import './App.css';
 
 import EmployeeList from './components/EmployeeList';
@@ -18,6 +20,10 @@ function App() {
  const [message, setMessage] = useState("");
 const [messageType, setMessageType] = useState("");
 
+const [isAuthenticated, setIsAuthenticated] = useState(
+    Boolean(localStorage.getItem("access_token"))
+);
+
 useEffect(() => {
     if (!message) return;
 
@@ -30,6 +36,8 @@ useEffect(() => {
 
 
 useEffect(() => {
+
+   if (!isAuthenticated) return;
 
   const loadEmployees = async () => {
     try {
@@ -54,7 +62,7 @@ useEffect(() => {
 
   loadEmployees();
 
-}, []);
+}, [isAuthenticated]);
 
 const [editingEmployee, setEditingEmployee] = useState(null);
 
@@ -216,7 +224,16 @@ const handleAddEmployee = async () => {
   }
 };
 
+const handleLogout = () => {
+    localStorage.removeItem("access_token");
+    setIsAuthenticated(false);
 
+     console.log(localStorage.getItem("access_token"));
+};
+
+if (!isAuthenticated) {
+    return <Login onLogin={() => setIsAuthenticated(true)} />;
+}
 
 
   return (
@@ -247,6 +264,10 @@ const handleAddEmployee = async () => {
 
       <div className="topbar-right">
       <input type="text" placeholder="Search..." />
+
+      <button onClick={handleLogout}>
+      Logout
+     </button>
 
       <div className="admin-profile">
       <div className="admin-avatar">A</div>
