@@ -101,6 +101,9 @@ const handleEditEmployee = (employee) => {
 // };
 
 const handleUpdateEmployee = async () => {
+
+  try {
+    
     await updateEmployee(
         editingEmployee._id,
         editingEmployee
@@ -110,7 +113,19 @@ const handleUpdateEmployee = async () => {
     setEmployees(data);
 
     setEditingEmployee(null);
+
+
+        setMessage("Employee updated successfully");
+        setMessageType("success");
+
+    } catch (error) {
+        console.error("Error updating employee:", error);
+
+        setMessage("Failed to update employee");
+        setMessageType("error");
+    }
 };
+
 
 
 const handleDeleteEmployee = async (id) => {
